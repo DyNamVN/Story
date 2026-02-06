@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dy Nam ❤️ Mai Anh</title>
+    <style>
+        :root {
+            --pink-dark: #ff758c;
+            --pink-light: #ff7eb3;
+            --text-color: #d63384;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Arial', sans-serif;
+            /* Nền màu hồng Gradient theo yêu cầu */
+            background: linear-gradient(135deg, var(--pink-dark) 0%, var(--pink-light) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Khung chính giống như hình mẫu */
+        .container {
+            background: white;
+            width: 90%;
+            max-width: 400px;
+            border-radius: 30px;
+            padding: 30px 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            text-align: center;
+            position: relative;
+        }
+
+        h2 {
+            color: var(--text-color);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        /* Khu vực ảnh */
+        .image-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            align-items: center;
+        }
+
+        .couple-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #f8f9fa;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .marriage-cert {
+            width: 120px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .info-text {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        /* Bộ đếm thời gian kiểu các ô màu */
+        .timer-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .time-box {
+            background: #f1f1f1;
+            border-radius: 8px;
+            padding: 10px 5px;
+        }
+
+        .time-box.active {
+            background: var(--pink-dark);
+            color: white;
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .time-box label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+        }
+
+        .footer-date {
+            margin-top: 25px;
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        .footer-date span {
+            color: var(--pink-dark);
+            font-weight: bold;
+        }
+
+        /* Hiệu ứng tim rơi nhẹ nhàng */
+        .heart {
+            position: fixed;
+            top: -1vh;
+            font-size: 1.5rem;
+            color: white;
+            opacity: 0.6;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(105vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Dy Nam ❤️ Mai Anh</h2>
+    
+    <div class="image-group">
+        <img src="capdoi.jpg" alt="Couple" class="couple-img">
+        <img src="giay.jpg" alt="Giấy đăng ký" class="marriage-cert">
+    </div>
+
+    <p class="info-text">Chúng mình đã bên nhau được:</p>
+    
+    <div class="timer-container">
+        <div class="time-box active"><span id="days">00</span><label>Ngày</label></div>
+        <div class="time-box active"><span id="hours">00</span><label>Giờ</label></div>
+        <div class="time-box active"><span id="minutes">00</span><label>Phút</label></div>
+        <div class="time-box"><span id="seconds" style="color: var(--pink-dark);">00</span><label style="color: #888;">Giây</label></div>
+    </div>
+
+    <p class="footer-date">Kể từ ngày <span>19-07-2025</span></p>
+</div>
+
+<script>
+    // Thiết lập ngày: Năm, Tháng-1, Ngày
+    const startDate = new Date(2025, 6, 19, 0, 0, 0).getTime();
+
+    function updateTimer() {
+        const now = new Date().getTime();
+        const diff = now - startDate;
+
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById('days').innerText = d;
+        document.getElementById('hours').innerText = h < 10 ? '0'+h : h;
+        document.getElementById('minutes').innerText = m < 10 ? '0'+m : m;
+        document.getElementById('seconds').innerText = s < 10 ? '0'+s : s;
+    }
+
+    setInterval(updateTimer, 1000);
+
+    // Hiệu ứng tim rơi cho thêm sinh động
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '🌸'; // Dùng biểu tượng hoa hoặc tim trắng cho nền hồng
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 6000);
+    }
+    setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
